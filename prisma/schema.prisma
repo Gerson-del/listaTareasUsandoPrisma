@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+
+model Tarea {
+  id          Int      @id @default(autoincrement())
+  texto       String   @db.Text 
+  completada  Boolean  @default(false)
+  categoria   String   @default("Personal")
+  prioridad   String   @default("Media")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
